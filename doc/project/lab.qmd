@@ -196,8 +196,52 @@ Analyser les résultats du Loto pour tenter de découvrir les combinaisons gagna
   - Faites un petit détour par la section Git si besoin
 - [ ] Sur GitHub, vérifiez que le README est à jour
 
-:::{.notes}
-🚧 Exo pratique de gestion de conflit
+
+### Suivi des tâches
+
+Un projet, c'est une **liste de tâches à réaliser**. Pour avancer efficacement, il est essentiel de suivre régulièrement leur avancement pour :
+
+- avoir une vision de l'avancement du projet : ce qui a été fait, ce qu'il reste à faire
+- répartir le travail, identifier qui est responsable de chaque tâche
+- éviter les oublis et les doublons
+
+Il existe de nombreux outils pour cela (Trello, GitHub Projects, etc.). Ou simplement, un fichier partagé dans votre dépôt Git.
+
+- [ ] Créez une dossier nommé *suivi*
+- [ ] Dans ce dossier, créez un fichier *point-hebdo-semaine1.md*
+  - Collez le contenu ci-dessous (c'est un exemple)
+- [ ] Envoyez ce fichier vers le dépôt distant
+
+```{.md filename="suivi.md"}
+# Point Hebdo - Projet Picsou
+
+Date : Jeudi 7 janvier 2027
+Semaine n° 1
+
+## Tâches réalisées cette semaine
+
+### Françoise 1h30
+
+- [x] Créer le dépôt distant sur GitHub
+- [x] Mise à jour du README WIP (Work In Progress)
+
+### Jacques-Henri 0h00
+
+- ràs (rien à signaler)
+
+## Backlog
+
+- [ ] Mettre en place renv
+- [ ] Script d'import des données
+- [ ] Premières analyses
+```
+
+::: {.callout-important}
+Avoir un outil de suivi est indispensable !
+
+Cela peut prendre la forme d'un fichier hebdo, d'un carnet de bord, d'un Kanban. L'important est d'en avoir un. 
+
+Prenez l'habitude d'y consacrer quelques minutes chaque semaine. C'est un petit investissement qui vous fera gagner beaucoup de temps.
 :::
 
 ### Fichier .Rproj 
@@ -234,7 +278,7 @@ Cette commande crée un dossier *renv/* et un fichier *renv.lock* (qui stocke la
 Ne les supprimez pas ! Ils doivent être versionnés dans votre dépôt.
 
 
-::: {.callout-tip title="Commandes utiles"}
+::: {.callout-note title="Commandes utiles"}
 - `renv::install("<package>")` pour installer un package
 - `renv::dependencies()` : quels sont les packages utilisés dans le code
 - `renv::status()` : pour voir les différences entre les packages installés et *renv.lock*
@@ -242,17 +286,14 @@ Ne les supprimez pas ! Ils doivent être versionnés dans votre dépôt.
 - `renv::restore()` : applique *renv.lock* i.e. désinstalle les packages en trop, installe les packages manquants
 :::
 
+- [ ] Installez les packages suivants avec renv :
+  - **dplyr** : manipulation de données (pipes, mutate, select...)
+  - **stringr** : manipulation de chaînes de caractères
 
-Vous allez avoir besoin des packages suivants :
+::: {.callout-tip title="Installer sans utiliser install"}
+En fait, il y a plus simple, vous le verrez dans la partie suivante.
+:::
 
-- **dplyr** : manipulation de données (pipes, mutate, select...)
-- **stringr** : manipulation de chaînes de caractères
-
----
-
-- [ ] installez-les avec renv
-- [ ] Vérifiez que les packages installés sont dans le renv.lock
-- [ ] Créez un commit et poussez vos modifications
 
 ### Charger les librairies
 
@@ -270,14 +311,27 @@ Vous l'avez sans doute remarqué, ça commence à devenir le bazar à la racine 
   - À compléter par la suite si nécesssaire
 
 ```{.r filename="01_initialisation.R"}
-# renv::install("aws.s3")
-library(aws.s3)
-
 library(dplyr)
-library(stringr)
 library(lubridate)
+library(stringr)
 library(tidyr)
 ```
+
+Si vous essayez d'exécuter ce code, il va vous dire *"there is no package called lubridate"*.
+
+::: {.callout-tip title="Astuce avec renv"}
+Vous pouvez l'installer comme avant avec *renv::install()*.
+
+Ou sinon exécuter simplement `renv::snapshot()`, qui va vous dire :
+
+- *"The following required packages are not installed"*
+- *"What do you want to do?"*
+
+Lisez bien les possibilités, l'une d'entre elle est très utile.
+:::
+
+- [ ] Choisissez la méthode la plus simple pour installer les packages
+
 
 ## Charger et apurer
 
@@ -287,17 +341,21 @@ library(tidyr)
 
 > Commençons par charger le fichier.
 
-- [ ] Créez à l'intérieur un script `02_import.R`
+- [ ] Créez un script `02_import.R`
 - [ ] Récupérez vos données depuis S3 et chargez-les dans un dataframe que vous nommerez `loto_raw`
   - Vous trouverez comment faire sur 👉 [cette page](./../datalab/basics.qmd){target="_blank"} 👈
   - Il manque des packages ? Installez-les !
 
 :::{.notes}
-```{.r}
+
+- [ ] Ajouter `library(readr)` dans *01_initialisation.R*
+- [ ] Lancer `renv::snapshot()`
+
+```{.r filename="02_import.R"}
 bucket_name <- "ludo2ne"
 file_path <- "diffusion/projet/input/loto_201911.csv"
 
-communes <- aws.s3::s3read_using(
+loto_raw <- aws.s3::s3read_using(
   FUN = readr::read_delim,
   delim = ";",
   object = file_path,
@@ -329,7 +387,6 @@ Imaginez un unique script de 2000 lignes qui charge les données, les nettoie, r
 En séparant les différentes étapes, vous rendez votre code plus lisible, plus facile à maintenir et à faire évoluer. Votre futur vous (et vos coéquipiers) vous remercieront !
 :::
 
-
 À partir du dataframe *loto_raw*, vous allez créer un nouveau dataframe propre que vous nommerez *loto* :
 
 :::{.notes}
@@ -342,10 +399,10 @@ summary(loto_raw$annee_numero_de_tirage)
 ```{.r}
 loto <- loto_raw |>
   mutate(
-    date_de_tirage = dmy(date_de_tirage), # conversion en format date
+    date_de_tirage = lubridate::dmy(date_de_tirage), # conversion en format date
     annee_numero_de_tirage = paste0(
       year(date_de_tirage),
-      str_sub(as.character(annee_numero_de_tirage), -3)
+      stringr::str_sub(as.character(annee_numero_de_tirage), -3)
     )
   ) |>
   rename(id = annee_numero_de_tirage)
@@ -358,15 +415,10 @@ loto <- loto_raw |>
 
 :::{.notes}
 ```{.r}
-loto <- loto_raw |>
-  mutate(
-    jour_de_tirage = str_trim(jour_de_tirage)
-  )
-
 table(loto$jour_de_tirage)
 
 loto <- loto |>
-  mutate(jour_de_tirage = str_trim(jour_de_tirage))
+  mutate(jour_de_tirage = stringr::str_trim(jour_de_tirage))
 ```
 :::
 
@@ -375,7 +427,7 @@ Certaines colonnes du jeu de données ne seront pas utiles pour notre analyse.
 - [ ] Supprimez les colonnes concernant le second tirage, celles sur les *codes gagnants*, ainsi que celles nommées : *date_de_forclusion*, *numero_7*, *devise* et *...50*
 
 ::: {.callout-tip collapse="true"}
-Pour retirer des colonnes :
+Exemple pour retirer des colonnes :
 
 ```{.r}
 loto |>
@@ -387,7 +439,7 @@ loto |>
 :::
 
 :::{.notes}
-```r
+```{.r}
 loto <- loto |>
   select(
     -contains("second_tirage"),
@@ -399,7 +451,6 @@ loto <- loto |>
   )
 ```
 :::
-
 
 Vous avez maintenant un jeu de données propre. 🧼 🧹
 
@@ -451,7 +502,7 @@ Bien sûr que NON, c'est juste pour voir si vous suivez !
   - i.e. si l'on trouve les 5 numéros, ainsi que le numéro chance
 - [ ] Quelle proportion des tirages a vu le jackpot remporté ?
 
-Il n'est pas possible de connaître directement le nombre de grilles jouées. Nous allons en proposer une estimation à partir des résultats du rang 9. La probabilité de gagner au rang 9 est d'environ 5,7 %.
+Il n'est pas possible de connaître directement le nombre de grilles jouées. Nous allons en proposer une estimation à partir des résultats du rang 9. La probabilité de gagner au rang 9 est d'environ 9,25 %.
 
 - [ ] Estimez le nombre de grilles jouées pour chaque tirage
   - vous pouvez ajouter une colonne *nb_grilles_estime* au dataframe
@@ -461,6 +512,8 @@ Il n'est pas possible de connaître directement le nombre de grilles jouées. No
 
 :::{.notes}
 ```{.r}
+# en supposant qu il y ait un gagnant : nombre_de_gagnant_au_rang1 > 0
+# rapport_du_rang1 : gain pour une personne ayant 5 num + chance
 loto |>
   filter(nombre_de_gagnant_au_rang1 > 0) |>
   summarise(
@@ -475,6 +528,9 @@ loto |>
     proportion = mean(nombre_de_gagnant_au_rang1 > 0) * 100
   )
 
+# Proba de gain au rang 9 : chance + 0 ou 1 numero
+p_rang9 <- (1 / 10) * (choose(5, 1) * choose(44, 4) + choose(44, 5)) / choose(49, 5)
+
 # Estimez le nombre de grilles jouées pour chaque tirage
 loto <- loto |>
   mutate(
@@ -482,13 +538,12 @@ loto <- loto |>
       nombre_de_gagnant_au_rang9 / p_rang9
   )
 
-# nombre de joueurs moyens par jour de la semaine
+# nombre moyen de grilles jouées par jour de la semaine
 loto |>
   group_by(jour_de_tirage) |>
   summarise(
     moyenne_grilles = mean(nb_grilles_estime)
   )
-
 ```
 :::
 
@@ -671,6 +726,8 @@ source("../src/03_nettoyage.R")
 #lorem(100)
 ```
 
+{{< pagebreak >}}
+
 ## Partie 1
 ````
 :::
@@ -678,6 +735,7 @@ source("../src/03_nettoyage.R")
 Ajoutons une petite figure, dans la partie 1 :
 
 - [ ] Affichez la distribution de la moyenne des gains au rang 1
+  - Ce code doit être inséré dans un chunk
 
 ```{.r}
 loto |>
@@ -704,10 +762,10 @@ Vous voyez des gains en milliard ?
 Vous n'auriez pas oublié un petit truc, par exemple de préciser le séparateur de décimale au chargement du fichier ?
 :::
 
-Dans le **terminal** de RStudio :
+Regardons maintenant le rendu de ce code. Dans le **terminal** de RStudio :
 
-- [ ] Positionnez-vous dans le dossier *doc*
-- [ ] `quarto render doc/rapport.qmd`
+- [ ] Exécutez la commande : `quarto render doc/rapport.qmd`
+  - Il manque des packages (*rmarkdown*), installez-les avec renv et relancez
 - [ ] Ouvrez le pdf généré ✨ 🤩 🍾
 
 Vous avez maintenant toutes les cartes en main pour mener à bien votre projet : à vous de jouer !
@@ -740,14 +798,23 @@ Vous avez maintenant toutes les cartes en main pour mener à bien votre projet :
 
 > Optionnel, à faire plus tard en autonomie
 
-- Avec RevealJS
-- Répéter avant
-- Backup
-- Numéroter ses diapo
-- Avoir son rapport ouvert s'il y a des questions
+Avec [Quarto et RevealJS](../quarto/slideshow.qmd){target="_blank"}, vous pouvez également générer un diaporama. 
+
+- [ ] Créez votre slide en vous inspirant de l'exemple ci-dessus
+- [ ] Générez votre rendu `quarto render <filename>`
+- [ ] Visualisez-le : cliquez sur le fichier html généré, puis sur "View in Web Browser"
+
+::: {.callout-tip title="Quelques conseils pour vos soutenances"}
+- Répétez avant
+- Ayez toujours un plan B (vos slides sur deux supports distincts)
+- Soignez vos diapos : lisibles, claires, nettes et pas trop chargées
+- Numérotez vos diapos (une diapo ~ 1 minute)
+- En arrière plan, gardez votre rapport ouvert si besoin
+:::
+
 
 ## Liens utiles
 
-- <https://mtes-mct.github.io/parcours_r_socle_introduction/>
-- <https://mtes-mct.github.io/parcours_r_socle_preparation_des_donnees>
-- <https://book.utilitr.org/>
+- <https://mtes-mct.github.io/parcours_r_socle_introduction/>{target="_blank"}
+- <https://mtes-mct.github.io/parcours_r_socle_preparation_des_donnees>{target="_blank"}
+- <https://book.utilitr.org/>{target="_blank"}
