@@ -139,7 +139,7 @@ Vous allez ci-dessous utiliser les paramètres de lancement pour créer votre cl
 - [ ] Cliquez sur [Lancer]{.blue-button}
 - [ ] Ouvrez le service
 
-Si tout s'est bien passé, un clone de votre dépôt a été créé dans votre service. Vous voyez apparaitre votre dépôt et ses fichiers dans l'explorateur en bas à droite.
+Si tout s'est bien passé, un clone de votre dépôt a été créé dans votre service. Vous voyez apparaître votre dépôt et ses fichiers dans l'explorateur en bas à droite.
 
 ::: {.callout-note title="Si votre dépôt n'a pas été créé" collapse="true"}
 Dans le terminal de votre service, clonez manuellement en utilisant le token :
@@ -207,7 +207,7 @@ Un projet, c'est une **liste de tâches à réaliser**. Pour avancer efficacemen
 
 Il existe de nombreux outils pour cela (Trello, GitHub Projects, etc.). Ou simplement, un fichier partagé dans votre dépôt Git.
 
-- [ ] Créez une dossier nommé *suivi*
+- [ ] Créez un dossier nommé *suivi*
 - [ ] Dans ce dossier, créez un fichier *point-hebdo-semaine1.md*
   - Collez le contenu ci-dessous (c'est un exemple)
 - [ ] Envoyez ce fichier vers le dépôt distant
@@ -283,7 +283,7 @@ Ne les supprimez pas ! Ils doivent être versionnés dans votre dépôt.
 - `renv::dependencies()` : quels sont les packages utilisés dans le code
 - `renv::status()` : pour voir les différences entre les packages installés et *renv.lock*
 - `renv::snapshot()` : enregistre l'état des packages dans *renv.lock*
-- `renv::restore()` : applique *renv.lock* i.e. désinstalle les packages en trop, installe les packages manquants
+- `renv::restore()` : installe les packages manquants de *renv.lock*
 :::
 
 - [ ] Installez les packages suivants avec renv :
@@ -308,7 +308,7 @@ Vous l'avez sans doute remarqué, ça commence à devenir le bazar à la racine 
 - [ ] Créez un dossier *src*
 - [ ] Dans ce dossier, créez un fichier nommé *01_initialisation.R*
 - [ ] Collez-y quelques librairies dont vous aurez besoin
-  - À compléter par la suite si nécesssaire
+  - À compléter par la suite si nécessaire
 
 ```{.r filename="01_initialisation.R"}
 library(dplyr)
@@ -469,7 +469,7 @@ aws.s3::s3write_using(
 ```
 :::
 
-Nous allons également nous interesser aux numéros.
+Nous allons également nous intéresser aux numéros.
 
 - [ ] Créez ce dataframe
 
@@ -490,7 +490,7 @@ numeros <- loto |>
 
 > Commençons par quelques statistiques descriptives.
 
-Vous pouvez continuez à coder dans le fichier `03_nettoyage.R`
+Vous pouvez continuer à coder dans le fichier `03_nettoyage.R`
 
 ::: {.callout-warning collapse="true"}
 Bien sûr que NON, c'est juste pour voir si vous suivez !
@@ -498,7 +498,7 @@ Bien sûr que NON, c'est juste pour voir si vous suivez !
 - [ ] Créez un script nommé `04_stats_desc.R`
 :::
 
-- [ ] Quels sont la moyenne, le min, le max de gains au rang 1 ?
+- [ ] Calculez la moyenne, le minimum et le maximum de gains au rang 1 ?
   - i.e. si l'on trouve les 5 numéros, ainsi que le numéro chance
 - [ ] Quelle proportion des tirages a vu le jackpot remporté ?
 
@@ -547,7 +547,7 @@ loto |>
 ```
 :::
 
-- [ ] Affichez la distribution de la moyenne des cinq numéros
+- [ ] Affichez la distribution de la moyenne des cinq numéros tirés
 
 ```{.r}
 loto |>
@@ -607,7 +607,7 @@ Il est possible de générer plusieurs types de rendu avec Quarto. Ici vous gén
 
 #### Exemple de qmd
 
-- Vous commencez en entêtes par décrire le fichier que vous souhaitez générer (entre les `---`)
+- Vous commencez en en-tête par décrire le fichier que vous souhaitez générer (entre les `---`)
 - Puis vous écrivez votre contenu et votre code
 
 ````{.markdown filename="exemple.qmd"}
@@ -674,9 +674,9 @@ Initialisons maintenant votre rapport :
   - Upload ⏩ Choisir un fichier ⏩ Collez l'url de l'image ⏩ Ouvrir
   - ⚠️ Important : renommez ce fichier `ensai_logo.png`
 - [ ] Revenez dans le dossier *doc* et créez le fichier *model.typ* et collez-y son contenu
-- [ ] Créez un fichier *rapport.qmd*`
+- [ ] Créez un fichier *rapport.qmd*
 - [ ] Pour initier votre rapport, collez le code ci-dessous 👇 qui contient : 
-  - métadonnées : décrit le fichier pdf à générer
+  - métadonnées : décrivent le fichier pdf à générer
   - chargement des données en R
   - utilisation du modèle typst pour générer la page de garde
   - corps du rapport en markdown
@@ -734,7 +734,7 @@ source("../src/03_nettoyage.R")
 
 Ajoutons une petite figure, dans la partie 1 :
 
-- [ ] Affichez la distribution de la moyenne des gains au rang 1
+- [ ] Affichez la distribution des gains au rang 1
   - Ce code doit être inséré dans un chunk
 
 ```{.r}
@@ -757,7 +757,7 @@ loto |>
 ```
 
 ::: {.callout-caution title="Qui veut gagner de l'argent en masse"}
-Vous voyez des gains en milliard ?
+Vous voyez des gains en milliards ?
 
 Vous n'auriez pas oublié un petit truc, par exemple de préciser le séparateur de décimale au chargement du fichier ?
 :::
@@ -809,9 +809,12 @@ Avec [Quarto et RevealJS](../quarto/slideshow.qmd){target="_blank"}, vous pouvez
 - Ayez toujours un plan B (vos slides sur deux supports distincts)
 - Soignez vos diapos : lisibles, claires, nettes et pas trop chargées
 - Numérotez vos diapos (une diapo ~ 1 minute)
-- En arrière plan, gardez votre rapport ouvert si besoin
+- En arrière-plan, gardez votre rapport ouvert si besoin
 :::
 
+## Assistant IA
+
+🚧 Posit Assistant + API SSPCloud (model gemma4-26b) -> easy
 
 ## Liens utiles
 
