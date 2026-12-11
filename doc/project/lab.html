@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e78a83306a6bbb0834ad0b97971653f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-cdfdf3b9231151559c74022543eac3ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e78a83306a6bbb0834ad0b97971653f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-cf5c1b493c9802f64564fa1a0ffa9d93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0749d22f5c9a1a48f45ffa831df70f94.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-cf5c1b493c9802f64564fa1a0ffa9d93.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -526,7 +526,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#charger-et-apurer" id="toc-charger-et-apurer" class="nav-link" data-scroll-target="#charger-et-apurer"><span class="header-section-number">4</span> Charger et apurer</a></li>
   <li><a href="#une-première-analyse" id="toc-une-première-analyse" class="nav-link" data-scroll-target="#une-première-analyse"><span class="header-section-number">5</span> Une première analyse</a></li>
   <li><a href="#préparer-les-livrables" id="toc-préparer-les-livrables" class="nav-link" data-scroll-target="#préparer-les-livrables"><span class="header-section-number">6</span> Préparer les livrables</a></li>
-  <li><a href="#liens-utiles" id="toc-liens-utiles" class="nav-link" data-scroll-target="#liens-utiles"><span class="header-section-number">7</span> Liens utiles</a></li>
+  <li><a href="#assistant-ia" id="toc-assistant-ia" class="nav-link" data-scroll-target="#assistant-ia"><span class="header-section-number">7</span> Assistant IA</a></li>
+  <li><a href="#liens-utiles" id="toc-liens-utiles" class="nav-link" data-scroll-target="#liens-utiles"><span class="header-section-number">8</span> Liens utiles</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lab.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
     </div>
@@ -730,7 +731,7 @@ Important
 <li><label><input type="checkbox">Cliquez sur <span class="blue-button">Lancer</span></label></li>
 <li><label><input type="checkbox">Ouvrez le service</label></li>
 </ul>
-<p>Si tout s’est bien passé, un clone de votre dépôt a été créé dans votre service. Vous voyez apparaitre votre dépôt et ses fichiers dans l’explorateur en bas à droite.</p>
+<p>Si tout s’est bien passé, un clone de votre dépôt a été créé dans votre service. Vous voyez apparaître votre dépôt et ses fichiers dans l’explorateur en bas à droite.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -822,7 +823,7 @@ Important
 </ul>
 <p>Il existe de nombreux outils pour cela (Trello, GitHub Projects, etc.). Ou simplement, un fichier partagé dans votre dépôt Git.</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Créez une dossier nommé <em>suivi</em></label></li>
+<li><label><input type="checkbox">Créez un dossier nommé <em>suivi</em></label></li>
 <li><label><input type="checkbox">Dans ce dossier, créez un fichier <em>point-hebdo-semaine1.md</em></label>
 <ul>
 <li>Collez le contenu ci-dessous (c’est un exemple)</li>
@@ -934,7 +935,7 @@ Ne les supprimez pas ! Ils doivent être versionnés dans votre dépôt.</p>
 <li><code>renv::dependencies()</code> : quels sont les packages utilisés dans le code</li>
 <li><code>renv::status()</code> : pour voir les différences entre les packages installés et <em>renv.lock</em></li>
 <li><code>renv::snapshot()</code> : enregistre l’état des packages dans <em>renv.lock</em></li>
-<li><code>renv::restore()</code> : applique <em>renv.lock</em> i.e.&nbsp;désinstalle les packages en trop, installe les packages manquants</li>
+<li><code>renv::restore()</code> : installe les packages manquants de <em>renv.lock</em></li>
 </ul>
 </div>
 </div>
@@ -983,7 +984,7 @@ Note
 <li><label><input type="checkbox">Dans ce dossier, créez un fichier nommé <em>01_initialisation.R</em></label></li>
 <li><label><input type="checkbox">Collez-y quelques librairies dont vous aurez besoin</label>
 <ul>
-<li>À compléter par la suite si nécesssaire</li>
+<li>À compléter par la suite si nécessaire</li>
 </ul></li>
 </ul>
 <div class="code-with-filename">
@@ -1179,7 +1180,7 @@ Tip
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">delim =</span> <span class="st">";"</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Nous allons également nous interesser aux numéros.</p>
+<p>Nous allons également nous intéresser aux numéros.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Créez ce dataframe</label></li>
 </ul>
@@ -1200,7 +1201,7 @@ Tip
 <blockquote class="blockquote">
 <p>Commençons par quelques statistiques descriptives.</p>
 </blockquote>
-<p>Vous pouvez continuez à coder dans le fichier <code>03_nettoyage.R</code></p>
+<p>Vous pouvez continuer à coder dans le fichier <code>03_nettoyage.R</code></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1221,7 +1222,7 @@ Warning
 </div>
 </div>
 <ul class="task-list">
-<li><label><input type="checkbox">Quels sont la moyenne, le min, le max de gains au rang 1 ?</label>
+<li><label><input type="checkbox">Calculez la moyenne, le minimum et le maximum de gains au rang 1 ?</label>
 <ul>
 <li>i.e.&nbsp;si l’on trouve les 5 numéros, ainsi que le numéro chance</li>
 </ul></li>
@@ -1274,7 +1275,7 @@ Warning
 <span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul class="task-list">
-<li><label><input type="checkbox">Affichez la distribution de la moyenne des cinq numéros</label></li>
+<li><label><input type="checkbox">Affichez la distribution de la moyenne des cinq numéros tirés</label></li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>loto <span class="sc">|&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
@@ -1340,7 +1341,7 @@ Tip
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <ul>
-<li>Vous commencez en entêtes par décrire le fichier que vous souhaitez générer (entre les <code>---</code>)</li>
+<li>Vous commencez en en-tête par décrire le fichier que vous souhaitez générer (entre les <code>---</code>)</li>
 <li>Puis vous écrivez votre contenu et votre code</li>
 </ul>
 <div class="code-with-filename">
@@ -1415,10 +1416,10 @@ Tip
 <li>⚠️ Important : renommez ce fichier <code>ensai_logo.png</code></li>
 </ul></li>
 <li><label><input type="checkbox">Revenez dans le dossier <em>doc</em> et créez le fichier <em>model.typ</em> et collez-y son contenu</label></li>
-<li><label><input type="checkbox">Créez un fichier <em>rapport.qmd</em>`</label></li>
+<li><label><input type="checkbox">Créez un fichier <em>rapport.qmd</em></label></li>
 <li><label><input type="checkbox">Pour initier votre rapport, collez le code ci-dessous 👇 qui contient :</label>
 <ul>
-<li>métadonnées : décrit le fichier pdf à générer</li>
+<li>métadonnées : décrivent le fichier pdf à générer</li>
 <li>chargement des données en R</li>
 <li>utilisation du modèle typst pour générer la page de garde</li>
 <li>corps du rapport en markdown</li>
@@ -1487,7 +1488,7 @@ Tip
 </div>
 <p>Ajoutons une petite figure, dans la partie 1 :</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Affichez la distribution de la moyenne des gains au rang 1</label>
+<li><label><input type="checkbox">Affichez la distribution des gains au rang 1</label>
 <ul>
 <li>Ce code doit être inséré dans un chunk</li>
 </ul></li>
@@ -1518,7 +1519,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Vous voyez des gains en milliard ?</p>
+<p>Vous voyez des gains en milliards ?</p>
 <p>Vous n’auriez pas oublié un petit truc, par exemple de préciser le séparateur de décimale au chargement du fichier ?</p>
 </div>
 </div>
@@ -1594,14 +1595,18 @@ Tip
 <li>Ayez toujours un plan B (vos slides sur deux supports distincts)</li>
 <li>Soignez vos diapos : lisibles, claires, nettes et pas trop chargées</li>
 <li>Numérotez vos diapos (une diapo ~ 1 minute)</li>
-<li>En arrière plan, gardez votre rapport ouvert si besoin</li>
+<li>En arrière-plan, gardez votre rapport ouvert si besoin</li>
 </ul>
 </div>
 </div>
 </section>
 </section>
-<section id="liens-utiles" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="liens-utiles"><span class="header-section-number">7</span> Liens utiles</h2>
+<section id="assistant-ia" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="assistant-ia"><span class="header-section-number">7</span> Assistant IA</h2>
+<p>🚧 Posit Assistant + API SSPCloud (model gemma4-26b) -&gt; easy</p>
+</section>
+<section id="liens-utiles" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="liens-utiles"><span class="header-section-number">8</span> Liens utiles</h2>
 <ul>
 <li><a href="https://mtes-mct.github.io/parcours_r_socle_introduction/" target="_blank">https://mtes-mct.github.io/parcours_r_socle_introduction/</a></li>
 <li><a href="https://mtes-mct.github.io/parcours_r_socle_preparation_des_donnees" target="_blank">https://mtes-mct.github.io/parcours_r_socle_preparation_des_donnees</a></li>
