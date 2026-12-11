@@ -765,8 +765,14 @@ Vous n'auriez pas oublié un petit truc, par exemple de préciser le séparateur
 Regardons maintenant le rendu de ce code. Dans le **terminal** de RStudio :
 
 - [ ] Exécutez la commande : `quarto render doc/rapport.qmd`
-  - Il manque des packages (*rmarkdown*), installez-les avec renv et relancez
-- [ ] Ouvrez le pdf généré ✨ 🤩 🍾
+
+::: {.callout-warning title="Erreurs possibles"}
+Il manque des packages (par exemple *rmarkdown*), installez-les avec renv et relancez.
+
+Vous remarquerez dans le code du rapport quarto, des appels aux scripts R créés précédemment. Il faut donc que le code de ces scripts soit opérationnel.
+:::
+
+- [ ] Ouvrez le pdf généré dans le dossier *doc* ✨ 🤩 🍾
 
 Vous avez maintenant toutes les cartes en main pour mener à bien votre projet : à vous de jouer !
 
@@ -775,7 +781,7 @@ Vous avez maintenant toutes les cartes en main pour mener à bien votre projet :
 *(pas besoin de nous remercier, c'est gratuit)*
 
 1. Je m'y mets au dernier moment. Avec un peu de chance, les autres auront déjà fait une partie de mon boulot.
-2. Je demande à une IA de me l'écrire : je ne veux pas rater mon cours d'aqua-poney.
+2. Je demande à une IA de me l'écrire, je parie que le jury n'y verra que du feu.
 3. **Introduction :** je n'utilise pas d'accroche, je ne présente ni problématique ni plan.
 4. Je ne me préoccupe pas de la cohérence du rapport, ni sur le fond ni sur la forme.
 5. Je ne fais pas de phrases de transition entre mes parties et sous-parties. De toute façon, mes parties ne suivent aucun ordre logique.
@@ -783,14 +789,14 @@ Vous avez maintenant toutes les cartes en main pour mener à bien votre projet :
 7. J'utilise « on » et la forme passive : « on a noté », « on a vu », « on a remarqué que », etc. C'est ce qu'on m'a dit en techniques rédactionnelles. Ou c'était l'inverse !? Bref, je me souviens plus y'avait Chartres la veille.
 8. J'essaie de battre le record de la phrase la plus longue. Ça permet au lecteur de s'entraîner pour l'apnée.
 9. Je ne soigne pas mes figures (pas de titre, ni de source, ni de note de lecture). Les lecteurs n'ont qu'à deviner.
-10. Je ne commente pas mes figures. Je les dépose simplement au milieu de nulle part : ça fait une demi-page de moins à rédiger.
+10. Je ne commente pas mes figures. Je les dépose au milieu de nulle part : ça fait une demi-page de moins à rédiger.
 11. J'oublie les statistiques descriptives. De toute manière, une moyenne ça ne veut rien dire.
 12. Je fais une ACP sans préciser pourquoi j'ai choisi ces variables et ces individus. De toute façon, le logiciel sait ce qu'il fait.
 13. Je lance un clustering sans trop réfléchir. Il paraît qu'on a eu un cours là-dessus, alors autant s'en servir !
 14. Je ne me soucie pas de la mise en page. Les titres seuls en bas de page, les figures coupées et les pages presque vides donnent du caractère au document.
 15. Je ne relis pas ce qui a été rédigé par les autres. D'ailleurs, je ne relis pas non plus ce que j'ai rédigé.
 16. **Conclusion :** je demande à l'IA de reformuler mon introduction. Facile ! Je ne parle ni des limites ni des pistes d'amélioration.
-17. Je ne cite aucun article de la bibliographie dans le rapport. D'ailleurs, je n'ai pas lu ce qui a déjà été fait sur le sujet.
+17. Je ne cite aucun article de la bibliographie dans le rapport. D'ailleurs, je n'ai aucune idée de ce qui a déjà été fait sur le sujet.
 :::
 
 
