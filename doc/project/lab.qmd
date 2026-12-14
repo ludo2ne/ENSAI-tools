@@ -5,6 +5,8 @@ author: Ludovic Deneuville
 format:
   html: default
   typst:
+    filters:
+      - rm-notes-typst
     papersize: a4
     margin:
       x: 1.5cm
