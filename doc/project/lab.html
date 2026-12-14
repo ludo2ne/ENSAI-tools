@@ -715,7 +715,7 @@ Note
 <ul>
 <li>Repository name : <code>projet-stat-1a-groupe&lt;N&gt;</code></li>
 <li>Description : <em>Projet statistique de première année</em></li>
-<li>Visibility Level : <em>Private</em></li>
+<li>Visibility Level : <em>Public</em></li>
 <li>☑ Cochez <em>Add a README file</em></li>
 <li>Add .gitignore : <em>R</em></li>
 <li>Choose a license : <em>MIT Licence</em> (ou une autre)</li>
@@ -884,7 +884,7 @@ Important
 <ul class="task-list">
 <li><label><input type="checkbox">Avec Git, envoyez ces modifications vers le remote</label>
 <ul>
-<li>💡 Si besoin, faites un petit détour via la section Git ↬</li>
+<li>💡 Si besoin, faites un petit détour ↬ via la section Git</li>
 </ul></li>
 <li><label><input type="checkbox">Sur GitHub, vérifiez que le README est à jour</label></li>
 </ul>
@@ -1110,7 +1110,7 @@ Note
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
-    A[(Données Loto)] --&gt; B[Stockage S3]
+    A[(Données)] --&gt; B[S3]
     B --&gt; C[Importation&lt;br/&gt;02_import.R]
     C --&gt; D[Nettoyage&lt;br/&gt;03_nettoyage.R]
     D --&gt; E[(Données propres)]
@@ -1556,37 +1556,36 @@ Tip
 <span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: librairies-and-load</span></span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../src/01_initialisation.R"</span>)</span>
-<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../src/02_import.R"</span>)</span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../src/03_nettoyage.R"</span>)</span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{=typst}</span></span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="in">#import "model.typ": project_template</span></span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="in">#show: body =&gt; project_template(</span></span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a><span class="in">  title: [Créer un rapport de projet\ avec Quarto et Typst],</span></span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a><span class="in">  team: [Équipe 8],</span></span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a><span class="in">  authors: ([Jean-Guy Badiane], [Serena Williams], [François Pignon], [Anne Hathaway]),</span></span>
-<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a><span class="in">  tutor: [Philippe Lucas],</span></span>
-<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a><span class="in">  project: [Projet Statistique de 1ère année - Année 2026-2027],</span></span>
-<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a><span class="in">  body</span></span>
-<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction {.unnumbered}</span></span>
-<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>Chaque semaine, des millions de Français tentent leur chance au Loto, malgré une probabilité infime de décrocher le jackpot :</span>
-<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>$$P(\text{jackpot}) = \frac{1}{\binom{49}{5}\times 10} \approx \frac{1}{19\,068\,840}$$</span>
-<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a>D'un point de vue financier, le jeu présente une espérance de gain négative. Pourquoi joue-t-on alors ? La *Prospect Theory* de Kahneman et Tversky apporte un élément de réponse : les individus ont tendance à **surestimer les événements très peu probables**. La perspective de devenir millionnaire prend ainsi une importance disproportionnée par rapport à la probabilité réelle de gagner.</span>
-<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a>Au-delà de l'argent, jouer permet aussi de rêver, de se divertir et de partager un moment d'espoir. Mais que nous disent réellement les probabilités et les données sur ce jeu ? C'est ce que nous allons explorer.</span>
-<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Partie 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../src/01_initialisation.R"</span>)</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../src/02_import.R"</span>)</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"../src/03_nettoyage.R"</span>)</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="in">```{=typst}</span></span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a><span class="in">#import "model.typ": project_template</span></span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a><span class="in">#show: body =&gt; project_template(</span></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="in">  title: [Créer un rapport de projet\ avec Quarto et Typst],</span></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a><span class="in">  team: [Équipe 8],</span></span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a><span class="in">  authors: ([Jean-Guy Badiane], [Serena Williams], [François Pignon], [Anne Hathaway]),</span></span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a><span class="in">  tutor: [Philippe Lucas],</span></span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a><span class="in">  project: [Projet Statistique de 1ère année - Année 2026-2027],</span></span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a><span class="in">  body</span></span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction {.unnumbered}</span></span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>Chaque semaine, des millions de Français tentent leur chance au Loto, malgré une probabilité infime de décrocher le jackpot :</span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>$$P(\text{jackpot}) = \frac{1}{\binom{49}{5}\times 10} \approx \frac{1}{19\,068\,840}$$</span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a>D'un point de vue financier, le jeu présente une espérance de gain négative. Pourquoi joue-t-on alors ? La *Prospect Theory* de Kahneman et Tversky apporte un élément de réponse : les individus ont tendance à **surestimer les événements très peu probables**. La perspective de devenir millionnaire prend ainsi une importance disproportionnée par rapport à la probabilité réelle de gagner.</span>
+<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a>Au-delà de l'argent, jouer permet aussi de rêver, de se divertir et de partager un moment d'espoir. Mais que nous disent réellement les probabilités et les données sur ce jeu ? C'est ce que nous allons explorer.</span>
+<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a><span class="fu">## Partie 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1721,7 +1720,7 @@ Tip
 <section id="conclusion" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="conclusion">Conclusion</h2>
 <blockquote class="blockquote">
-<p><em>Un diagramme UM de séquence pour résumer ce que vous avez fait.</em></p>
+<p><em>Un diagramme UML de séquence pour résumer ce que vous avez fait.</em></p>
 </blockquote>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
