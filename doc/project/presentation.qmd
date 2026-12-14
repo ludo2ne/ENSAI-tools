@@ -115,12 +115,12 @@ Un projet statistique mobilise plusieurs outils, chacun répondant à un besoin 
 | Besoin                             | Outil                  |
 | ---------------------------------- | ---------------------- |
 | Environnement de travail           | **SSP Cloud**          |
-| Logiciel (IDE)                     | **RStudio / VSCode / Jupyter** |
+| Stocker les données                | **S3**                 |
 | Code                               | **R / Python / SQL**   |
+| Logiciel (IDE)                     | **RStudio / VSCode / Jupyter** |
 | Versionner le code                 | **Git**                |
 | Dépôt distant                      | **GitHub**             |
-| Stocker les données                | **S3**                 |
-| Produire des documents et rapports | **Quarto / Typst**     |
+| Produire des documents et rapports | **Quarto et Typst**    |
 | Suivre les tâches                  | **GitHub / Kanban**    |
 
 Ces outils sont complémentaires. L'objectif du projet sera de les utiliser ensemble pour construire un travail **organisé, collaboratif et reproductible**.

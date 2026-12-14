@@ -25,7 +25,7 @@ categories:
 
 Vous allez démarrer votre projet statistique de première année.
 
-Vous avez déjà été sensibilisés à la gestion de projet et à l'utilisation de l'intelligence artificielle. Aujourd'hui, nous allons voir comment bien démarrer un projet en nous appuyant sur des outils et des bonnes pratiques que vous pourrez réutiliser tout au long de votre formation et lors de vos stages.
+Vous avez déjà été sensibilisés à la gestion de projet et à l'utilisation de l'intelligence artificielle. Aujourd'hui, nous allons voir comment bien démarrer un projet en nous appuyant sur des outils et des bonnes pratiques. Vous pourrez réutiliser cela tout au long de votre formation, lors des projets et de vos stages.
 
 ::: {.callout-note}
 Même si le but est de travailler en équipe, ce TP est à réaliser de préférence individuellement. L'objectif est que chacun puisse comprendre les principes, utiliser les outils et manipuler les données.
@@ -33,89 +33,111 @@ Même si le but est de travailler en équipe, ce TP est à réaliser de préfér
 
 ### Objectifs {.unnumbered}
 
+> *Vous aurez besoin de vos comptes SSP Cloud et GitHub.*
+
 Les objectifs 🎯 de cette séance sont :
 
 - S'organiser en équipe
-- Initialiser votre dépôt de code
+- Initialiser un dépôt de code
 - Importer et nettoyer vos données
 - Mener les premières analyses
 - Initier votre rapport de projet
 
-Vous aurez besoin de vos comptes SSP Cloud et GitHub.
-
 ::: {.callout-note title="Fil rouge"}
-Vous allez utiliser les données du Loto pour essayer de devenir millionnaire. 💰 🪎 💵
+Vous allez utiliser les données du Loto pour tenter de devenir millionnaire. 💰 🪎 💵
 :::
 
 ## Démarrer un projet
+
+### Organisation
 
 Avant de commencer, prenez le temps de faire connaissance avec les membres de votre groupe et de définir votre organisation.
 
 Discutez notamment :
 
 - des forces et compétences de chacun : programmation, statistiques, rédaction, organisation
-- des appétences de chacun : quelles tâches aimez-vous particulièrement ?
-- de vos éventuelles contraintes d'organisation
+- de vos appétences : quelles tâches aimez-vous particulièrement ?
+- des éventuelles contraintes d'organisation
 - de vos modes de communication : outils utilisés, fréquence des échanges, réunions
 - de la répartition des rôles et des premières tâches
-- d'une première version macro de votre calendrier
+- d'une première version globale de votre calendrier
 
 Les rôles ne sont pas nécessairement fixes : ils peuvent évoluer au cours du projet. L'objectif est que chacun participe aux différentes dimensions du projet et que le travail ne repose pas sur une seule personne.
 
 
 ::: {.callout-tip title="Osez prendre des initiatives !"}
+> *Soit je gagne, soit j'apprends.*
+
 Un projet est aussi l'occasion de faire preuve de curiosité et d'autonomie. N'hésitez pas à proposer des idées, à explorer des pistes qui n'ont pas été évoquées en cours, à tester de nouveaux outils ou à chercher des solutions par vous-même.
 
 Toutes les initiatives ne seront pas nécessairement concluantes, et ce n'est pas un problème : expérimenter, se tromper et ajuster sa démarche font pleinement partie du travail de projet. L'essentiel est de rester **force de proposition** et de **partager vos découvertes** avec le reste de l'équipe.
 :::
 
+### Outils
+
+Un projet mobilise [différents outils complémentaires](./presentation.qmd#les-outils-du-projet){target="_blank"}, chacun répondant à un besoin spécifique : organiser le travail en équipe, partager et versionner le code, stocker les données, gérer les dépendances logicielles ou encore produire des livrables.
+
+Vous allez apprendre à les utiliser de manière cohérente, en adoptant dès le départ de bonnes pratiques qui faciliteront le travail collectif, la maintenance et la reproductibilité de votre projet.
+
 
 ## Données
 
-> Commençons par une partie facile, déposons nos données dans un endroit sûr.
+> *Commençons par une partie facile, déposons nos données dans un endroit sûr.*
 
 - [ ] Récupérez sur internet [l'historique des tirages du Loto](https://www.fdj.fr/jeux-de-tirage/loto/historique){target="_blank"} depuis novembre 2019
 
-Vous allez ensuite vous connecter au Datalab pour le déposer sur votre stockage S3.
+Vous allez ensuite vous connecter au Datalab pour le déposer sur votre stockage S3 :
 
 - [ ] Connectez-vous sur <https://datalab.sspcloud.fr>{target="_blank"}
-- [ ] Allez dans stockage de données
+- [ ] Allez dans `Stockage de données`, puis dans votre Bucket personnel
 - [ ] Créez un dossier nommé **diffusion**
+- [ ] Dans ce dossier, créez un dossier **projet**, puis un dossier **input**
+- [ ] Chargez le fichier du Loto
 
 :::{.notes}
 🚧 Lien vers partage de données :
 
-- diffusion : lecture seule
+- diffusion : lecture seule pour tous les users
 - partage de fichier : 1 semaine max
 - rendre public un dossier : écriture ?
 :::
 
-- [ ] Dans ce dossier, créez un dossier **projet**, puis un dossier **input**
-- [ ] Chargez le fichier du Loto
+::: {.callout-note title="Le stockage S3"}
+Pour plus d'informations, allez dans le [TP Datalab](../datalab/lab.qmd){target="_blank"} ou les [usages basiques](../datalab/basics.qmd){target="_blank"}
+:::
 
-Vous avez maintenant vos données prêtes à être utilisées.
+Vous avez maintenant vos données brutes prêtes à être utilisées.
 
 ## Créer et organiser son dépôt
 
-Passons maintenant à la gestion de votre code avec Git.
+Passons maintenant à la gestion de votre code avec Git. Commençons par exemple par créer votre dépôt distant.
 
 ### Dépôt distant
 
-> Le dépôt distant (*remote*) est le dépôt commun à toute l'équipe. Il permet de vous synchroniser.
+> *Le dépôt distant (remote) est le dépôt commun à toute l'équipe. Il vous permet de synchroniser votre code.*
 
-Votre code sera stocké dans un dépôt GitHub.
+Votre code sera stocké dans un dépôt GitHub :
 
 - [ ] Connectez-vous à [GitHub](https://github.com/){target="_blank"}
 - [ ] Créez un nouveau Repository : GitHub ⏩ Repositories ⏩ [New](https://github.com/new){.green-button target="_blank"}
   - Repository name : `projet-stat-1a-groupe<N>`
-  - Description: *Projet statistique de première année*
+  - Description : *Projet statistique de première année*
   - Visibility Level : *Private*
   - ☑ Cochez *Add a README file*
   - Add .gitignore : *R*
   - Choose a license : *MIT Licence* (ou une autre)
   - Cliquez sur [Create Repository]{.green-button}
 
-Ceci n'est à faire qu'une seule fois.
+::: {.callout-note title="Les questions à se poser quand vous créez un dépôt"}
+- **Nom du dépôt** : privilégiez un nom court, explicite, descriptif et cohérent
+- **Public par défaut** : pour partager et valoriser votre travail
+  - Dépôts privés ➡️ expérimentations, bacs à sable, ou qui ne doivent pas être diffusés
+- **README** : c'est la vitrine de votre projet. Il doit présenter son objectif, son contenu et expliquer comment l'utiliser.
+- **.gitignore** : maîtrisez ce que vous diffusez. Tout ce que vous publiez sur un dépôt public peut être vu par le monde entier.
+- **Licence** : définit les conditions dans lesquelles d'autres personnes peuvent [utiliser, modifier et redistribuer votre code.](https://choosealicense.com/){target="_blank"}
+:::
+
+Le dépôt distant n'est à créer qu'une seule fois par projet.
 
 ::: {.callout-important}
 Pour le véritable projet, vous choisirez un seul des trois dépôts GitHub créés individuellement et l'utiliser comme dépôt commun à toute l'équipe. 
@@ -123,28 +145,56 @@ Pour le véritable projet, vous choisirez un seul des trois dépôts GitHub cré
 Son propriétaire devra alors inviter les deux autres membres comme collaborateurs (*Settings ⏩ Collaborators*). Vous pourrez ainsi tous travailler sur le même dépôt.
 :::
 
+À la fin de ce TP, l'arborescence de votre dépôt ressemblera à ceci 👇
+
+```{.txt}
+projet-stat-1a-groupe88/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── projet-stat-1a-groupe88.Rproj
+├── renv.lock
+├── renv/
+│   └── ...
+├── suivi/
+│   └── point-hebdo-semaine1.md
+├── doc/
+│   ├── rapport.qmd
+│   ├── model.typ
+│   └── img/
+│       └── ensai_logo.png
+└── src/
+    ├── 01_initialisation.R
+    ├── 02_import.R
+    ├── 03_nettoyage.R
+    └── 04_stats_desc.R
+```
+
 
 ### Dépôt local
 
-> Avant de créer votre dépôt local (code sur lequel vous allez travailler), il faut créer votre environnement de travail.
+> *Avant de créer votre dépôt local (code sur lequel vous allez travailler), vous devez d'abord disposer d'un environnement de travail. Comme nous travaillons dans un environnement cloud, vous allez lancer un service RStudio qui hébergera votre espace de développement et vous permettra de récupérer votre dépôt GitHub.*
 
 Vous allez ci-dessous utiliser les paramètres de lancement pour créer votre clone :
 
-- [ ] Allez dans le catalogue des services
-- [ ] Lancez un service Rstudio 
-  - Cliquez sur [Lancer]{.blue-button} **[une seule fois]{.underline}**
-- [ ] Allez dans l'onglet Git
-  - Vérifiez que votre Token est présent
+- [ ] Commencez par vérifier que votre [compte SSP Cloud est bien connecté à GitHub](https://datalab.sspcloud.fr/account/git){target="_blank"}
+  - Mon Compte ⏩ Git (sinon créez un nouveau jeton, voir [TP Git](../git/lab.qmd){target="_blank"})
+- [ ] Allez dans le catalogue des services du Datalab
+- [ ] Lancez un service Rstudio
+  - Cliquez sur [Lancer](https://datalab.sspcloud.fr/launcher/ide/rstudio){.blue-button target="_blank"} **[une seule fois]{.underline}**
+- [ ] Allez dans l'onglet **Git**
   - Renseignez l'url de votre dépôt GitHub
 - [ ] Cliquez sur [Lancer]{.blue-button}
 - [ ] Ouvrez le service
 
+> *Ici, nous avons choisi langage R et RStudio. Vous pourriez faire la même chose avec Python et VSCode.*
+
 Si tout s'est bien passé, un clone de votre dépôt a été créé dans votre service. Vous voyez apparaître votre dépôt et ses fichiers dans l'explorateur en bas à droite.
 
 ::: {.callout-note title="Si votre dépôt n'a pas été créé" collapse="true"}
-Dans le terminal de votre service, clonez manuellement en utilisant le token :
+Dans le terminal de votre service, clonez manuellement :
 
-- exemple : `git clone https://$GIT_PERSONAL_ACCESS_TOKEN@github.com/<username>/<repo_name>.git`
+- exemple : `git clone https://github.com/<username>/<repo_name>.git`
 :::
 
 ### Rappels Git
@@ -159,31 +209,31 @@ Toutes les actions ci-dessous sont à faire dans Rstudio.
 ::: {.callout-important title="README, What do you think that means?"}
 Le fichier README.md est le mode d'emploi de votre projet.
 
-Il est essentiel : c'est la première porte d'entrée de votre dépôt. Il doit permettre à quelqu'un qui découvre votre projet de comprendre rapidement son objectif et de savoir comment l'utiliser ou y contribuer.
+Il est [**indispensable et essentiel**]{.underline} : c'est la première porte d'entrée de votre dépôt. Il doit permettre à quelqu'un qui découvre votre projet de comprendre rapidement son objectif et de savoir comment l'utiliser ou y contribuer.
 
-Il doit comporter au minimum :
+Il doit comporter au minimum ces items :
 
 - Présentation : objectif du projet et description de son contenu
 - Fonctionnalités : principales possibilités offertes
-- Environnement : outils, logiciels et packages nécessaires
+- Environnement : outils, logiciels et packages nécessaires, idéalement avec les versions utilisées
 - Mode utilisateur : instructions pour utiliser facilement et rapidement
-- Mode développeur : instructions pour comprendre l'organisation du code et le compléter
+- Mode développeuse : instructions pour comprendre l'organisation du code et contribuer au projet
 
-Pensez à rédiger votre README comme si vous présentiez votre travail à une personne qui ne connaît pas votre projet !
+Rédigez votre README comme si vous présentiez votre travail à une personne qui ne connaît pas votre projet !
 :::
 
-- [ ] Collez le contenu ci-dessous 👇 et enregistrez
+- [ ] Collez le contenu ci-dessous 👇 et enregistrez :
 
 ```{.md filename="README.md"}
-# Devenir millionnaire grâce au Loto ! 🍀
+# Gagner au Loto 🍀 et remplir ma piscine de pièces d'or 🪙 
 
 ## Présentation
 Analyser les résultats du Loto pour tenter de découvrir les combinaisons gagnantes !
 
 ## Fonctionnalités
-- **Charger** : récupérer les données depuis S3.
-- **Nettoyer** : apurer et préparer les données.
-- **Analyser** : produire des statistiques et visualisations.
+- **Charger** : récupérer les données depuis S3
+- **Nettoyer** : apurer et préparer les données
+- **Analyser** : produire des statistiques et visualisations
 
 ## Utilisation
 1. Cloner le dépôt Git.
@@ -193,7 +243,7 @@ Analyser les résultats du Loto pour tenter de découvrir les combinaisons gagna
 ```
 
 - [ ] Avec Git, envoyez ces modifications vers le remote
-  - Faites un petit détour par la section Git si besoin
+  - 💡 Si besoin, faites un petit détour via la section Git ↬
 - [ ] Sur GitHub, vérifiez que le README est à jour
 
 
@@ -205,17 +255,17 @@ Un projet, c'est une **liste de tâches à réaliser**. Pour avancer efficacemen
 - répartir le travail, identifier qui est responsable de chaque tâche
 - éviter les oublis et les doublons
 
-Il existe de nombreux outils pour cela (Trello, GitHub Projects, etc.). Ou simplement, un fichier partagé dans votre dépôt Git.
+Il existe de nombreux outils pour cela (Trello, GitHub Projects, etc.). Si vous préfèrez faire simple, un point hebdomadaire partagé dans votre dépôt Git, c'est un bon début.
 
 - [ ] Créez un dossier nommé *suivi*
 - [ ] Dans ce dossier, créez un fichier *point-hebdo-semaine1.md*
   - Collez le contenu ci-dessous (c'est un exemple)
 - [ ] Envoyez ce fichier vers le dépôt distant
 
-```{.md filename="suivi.md"}
+```{.md filename="point-hebdo-semaine1.md"}
 # Point Hebdo - Projet Picsou
 
-Date : Jeudi 7 janvier 2027
+Date : Mardi 15 décembre 2026
 Semaine n° 1
 
 ## Tâches réalisées cette semaine
@@ -224,6 +274,7 @@ Semaine n° 1
 
 - [x] Créer le dépôt distant sur GitHub
 - [x] Mise à jour du README WIP (Work In Progress)
+- [ ] Création du point hebdo n°1 WIP (Work In Progress)
 
 ### Jacques-Henri 0h00
 
@@ -241,12 +292,12 @@ Avoir un outil de suivi est indispensable !
 
 Cela peut prendre la forme d'un fichier hebdo, d'un carnet de bord, d'un Kanban. L'important est d'en avoir un. 
 
-Prenez l'habitude d'y consacrer quelques minutes chaque semaine. C'est un petit investissement qui vous fera gagner beaucoup de temps.
+Prenez l'habitude d'y consacrer quelques minutes chaque semaine. C'est un petit investissement qui vous permettra de clarifier les choses et vous fera gagner beaucoup de temps.
 :::
 
 ### Fichier .Rproj 
 
-> .Rproj est le fichier de configuration de votre projet RStudio.
+> *.Rproj est le fichier de configuration de votre projet RStudio.*
 
 Il permet à RStudio de reconnaître votre dossier comme un projet et de conserver certains paramètres de travail.
 
@@ -265,13 +316,13 @@ Ce fichier est à versionner avec Git.
 
 ### renv
 
-> Avant de commencer à coder, intéressons-nous à la gestion des packages.
+> *Avant de commencer à coder, intéressons-nous à la gestion des packages.*
 
-Lorsque plusieurs personnes travaillent sur un même projet, il est important que tout le monde utilise les mêmes packages avec les mêmes versions.
+Lorsque plusieurs personnes travaillent sur un même projet, il est important que tout le monde utilise les mêmes packages, avec les mêmes versions.
 
 [renv](https://rstudio.github.io/renv/){target="_blank"} permet de créer un environnement R isolé et propre au projet et d'enregistrer les packages utilisés ainsi que leurs versions.
 
-- [ ] Exécutez dans la console la commande `renv::init()`
+- [ ] Exécutez dans la [console]{.underline} la commande `renv::init()`
   - Do you want to proceed? ➡️ `y`
 
 Cette commande crée un dossier *renv/* et un fichier *renv.lock* (qui stocke la version de R utilisée, les packages nécessaires et leurs versions). \
@@ -297,7 +348,7 @@ En fait, il y a plus simple, vous le verrez dans la partie suivante.
 
 ### Charger les librairies
 
-> Installer un package ne suffit pas pour pouvoir l'utiliser dans un script R.
+> *Installer un package ne suffit pas pour pouvoir l'utiliser dans un script R.*
 
 Il faut également le charger avec `library()`. Pour éviter de répéter ces appels dans tous les scripts, nous les regroupons dans un fichier `01_initialisation.R`.
 
@@ -305,7 +356,7 @@ Il faut également le charger avec `library()`. Pour éviter de répéter ces ap
 Vous l'avez sans doute remarqué, ça commence à devenir le bazar à la racine du dépôt. Pour bien ranger les fichiers contenant du code, vous allez créer un dossier *src* (sources).
 :::
 
-- [ ] Créez un dossier *src*
+- [ ] Créez un dossier nommé *src*
 - [ ] Dans ce dossier, créez un fichier nommé *01_initialisation.R*
 - [ ] Collez-y quelques librairies dont vous aurez besoin
   - À compléter par la suite si nécessaire
@@ -320,14 +371,14 @@ library(tidyr)
 Si vous essayez d'exécuter ce code, il va vous dire *"there is no package called lubridate"*.
 
 ::: {.callout-tip title="Astuce avec renv"}
-Vous pouvez l'installer comme avant avec *renv::install()*.
+À chaque nouveau package, vous pouvez l'installer comme avant avec *renv::install()*.
 
 Ou sinon exécuter simplement `renv::snapshot()`, qui va vous dire :
 
 - *"The following required packages are not installed"*
 - *"What do you want to do?"*
 
-Lisez bien les possibilités, l'une d'entre elle est très utile.
+Lisez bien les possibilités, l'une d'entre elles est très utile. 🎁
 :::
 
 - [ ] Choisissez la méthode la plus simple pour installer les packages
@@ -335,20 +386,28 @@ Lisez bien les possibilités, l'une d'entre elle est très utile.
 
 ## Charger et apurer
 
-> Il est maintenant temps de coder !
+> *Il est maintenant temps de coder 😤 ! Vous allez construire un pipeline pour charger et nettoyer les données.*
+
+```{mermaid}
+flowchart LR
+    A[(Données Loto)] --> B[Stockage S3]
+    B --> C[Importation<br/>02_import.R]
+    C --> D[Nettoyage<br/>03_nettoyage.R]
+    D --> E[(Données propres)]
+```
 
 ### Charger les données brutes
 
 > Commençons par charger le fichier.
 
-- [ ] Créez un script `02_import.R`
+- [ ] Créez un script *02_import.R*
 - [ ] Récupérez vos données depuis S3 et chargez-les dans un dataframe que vous nommerez `loto_raw`
   - Vous trouverez comment faire sur 👉 [cette page](./../datalab/basics.qmd){target="_blank"} 👈
   - Il manque des packages ? Installez-les !
 
 :::{.notes}
 
-- [ ] Ajouter `library(readr)` dans *01_initialisation.R*
+- [ ] Ajouter `library(aws.s3)` et `library(readr)` dans *01_initialisation.R*
 - [ ] Lancer `renv::snapshot()`
 
 ```{.r filename="02_import.R"}
@@ -369,17 +428,16 @@ loto_raw <- aws.s3::s3read_using(
 En projet stat, pour charger un fichier `.rds`, utilisez la fonction `readRDS`.
 
 ::: {.callout-important}
-Si lors du chargement, vous rencontrez une erreur 403 (Forbidden), il est probable que vos credentials S3 soient expirés.
-
+Si lors du chargement, vous rencontrez une erreur 403 (Forbidden), il est probable que vos credentials S3 soient expirés. \
 La solution est expliquée sur la même page que ci-dessus.
 :::
 
 
 ### Mettre les données au propre
 
-> Certaines colonnes ne nous intéressent pas, certaines données sont mal formatées. Il faut mettre tout cela au propre avant de commencer les analyses.
+> *Certaines colonnes ne nous intéressent pas, certaines données sont mal formatées. Il faut mettre tout cela au propre avant de commencer les analyses.*
 
-- [ ] Créez un nouveau script que vous nommerez `03_nettoyage.R`
+- [ ] Créez un nouveau script que vous nommerez *03_nettoyage.R*
 
 ::: {.callout-tip title="Pourquoi créer un nouveau fichier ?"}
 Imaginez un unique script de 2000 lignes qui charge les données, les nettoie, réalise toutes les analyses et produit le rapport. Pour retrouver une instruction, bon courage ! Et si vous souhaitez modifier le nettoyage, gare aux effets de bord sur le reste du projet !
@@ -393,7 +451,7 @@ En séparant les différentes étapes, vous rendez votre code plus lisible, plus
 summary(loto_raw$annee_numero_de_tirage)
 :::
 
-- [ ] Observez la colonne *annee_numero_de_tirage*, vous ne remarquez pas des problèmes ?
+- [ ] Observez la colonne *annee_numero_de_tirage*, vous ne remarquez pas quelques problèmes ?
 - [ ] Utilisez le code ci-dessous 👇 pour harmoniser cet identifiant
 
 ```{.r}
@@ -408,9 +466,9 @@ loto <- loto_raw |>
   rename(id = annee_numero_de_tirage)
 ```
 
-- [ ] Examinez les différentes valeurs présentes dans la colonne *jour_de_tirage*
+- [ ] Examinez ensuite les différentes valeurs présentes dans la colonne *jour_de_tirage*
   - Que constatez-vous ?
-- [ ] Utilisez la fonction `str_trim()` pour corriger
+- [ ] Utilisez la fonction `stringr::str_trim()` pour corriger
 - [ ] Vérifiez le résultat obtenu
 
 :::{.notes}
@@ -452,7 +510,7 @@ loto <- loto |>
 ```
 :::
 
-Vous avez maintenant un jeu de données propre. 🧼 🧹
+Vous avez maintenant un jeu de données propre. 🫟 🧼 🧹
 
 - [ ] Exportez-le vers votre bucket S3 en créant un fichier *loto.csv*
 
@@ -484,21 +542,26 @@ numeros <- loto |>
     nombre_sorties = n(),
     derniere_sortie = max(date_de_tirage)
   )
+
+numeros |>
+  arrange(derniere_sortie)
 ```
+
+- [ ] Quel numéro n'est pas sorti depuis très longtemps...
 
 ## Une première analyse
 
-> Commençons par quelques statistiques descriptives.
+> *Commençons par quelques statistiques descriptives.*
 
-Vous pouvez continuer à coder dans le fichier `03_nettoyage.R`
+Vous pouvez continuer à coder dans le fichier *03_nettoyage.R*
 
 ::: {.callout-warning collapse="true"}
-Bien sûr que NON, c'est juste pour voir si vous suivez !
+Bien sûr que NON 👿, c'est juste pour voir si vous suivez !
 
-- [ ] Créez un script nommé `04_stats_desc.R`
+- [ ] Créez un script nommé *04_stats_desc.R*
 :::
 
-- [ ] Calculez la moyenne, le minimum et le maximum de gains au rang 1 ?
+- [ ] Calculez la moyenne, le minimum et le maximum des gains au rang 1 ? 📊
   - i.e. si l'on trouve les 5 numéros, ainsi que le numéro chance
 - [ ] Quelle proportion des tirages a vu le jackpot remporté ?
 
@@ -506,7 +569,7 @@ Il n'est pas possible de connaître directement le nombre de grilles jouées. No
 
 - [ ] Estimez le nombre de grilles jouées pour chaque tirage
   - vous pouvez ajouter une colonne *nb_grilles_estime* au dataframe
-- [ ] Quel jour de la semaine semble attirer le plus de joueurs ?
+- [ ] Quel jour de la semaine semble attirer le plus de joueurs ? 📅
   - calculez le nombre moyen de grilles estimé pour chaque jour de la semaine
   - comme en SQL, regroupez puis calculez la moyenne
 
@@ -525,7 +588,8 @@ loto |>
 # Proportion de jackpots remportés
 loto |>
   summarise(
-    proportion = mean(nombre_de_gagnant_au_rang1 > 0) * 100
+    proportion = sum(nombre_de_gagnant_au_rang1 > 0) / n() * 100
+    # ou proportion = mean(nombre_de_gagnant_au_rang1 > 0) * 100
   )
 
 # Proba de gain au rang 9 : chance + 0 ou 1 numero
@@ -568,8 +632,9 @@ loto |>
   theme_minimal()
 ```
 
-- [ ] Créez d'autres scripts pour vos futures analyses
-  - exemples : `05_analyse_multivariee.R`, `06_acp.R`, `99_sandbox.R`
+- [ ] Créez d'autres scripts pour vos futures analyses 🪄
+  - exemples : *05_analyse_multivariee.R*, *06_acp.R*, *_sandbox.R*
+
 
 ## Préparer les livrables
 
@@ -583,9 +648,9 @@ Vous allez explorer Quarto prochainement dans le cadre d'un TP de Stats avec R.
 
 Vous allez créer des fichiers avec l'extension `qmd` qui contiennent :
 
-- Des métadonnées pour expliquer le format de sortie souhaité
-- Votre texte
-- Votre code à exécuter
+- Des métadonnées pour expliquer le format de sortie souhaité (pdf, html, etc.)
+- Du texte
+- Du code à exécuter
 
 ::: {.panel-tabset .nav-pills}
 
@@ -648,7 +713,7 @@ Avec cette méthode, Picsou économise `r epargne` pièces d'or !
 
 ### Initialiser son rapport
 
-> Vous allez utiliser [Typst](https://typst.app/){target="_blank"} pour rédiger votre rapport. 
+> *Vous allez utiliser [Typst](https://typst.app/){target="_blank"} pour rédiger votre rapport.*
 
 Typst ?? Mais c'est écrit Quarto juste au dessus !? 😵
 
@@ -656,9 +721,9 @@ En fait Quarto utilise Typst comme moteur de mise en page, qui transforme le con
 
 Un modèle vous est fourni. Vous trouverez sur ce site un [exemple de rapport](../quarto/report.qmd){target="_blank"}.
 
-- [ ] Cliquez sur le lien ci-dessus
+- [ ] Cliquez sur le lien ci-dessus ⤴
 - [ ] Cliquez sur le bouton `</> Code` pour voir le contenu du rapport
-- [ ] Cliquez sur le bouton `Typst` pour voir le rendu pdf
+- [ ] Cliquez sur le bouton `Typst` pour voir le rendu PDF
 
 ::: {.callout-note title="Remarque"}
 Vous remarquerez dans le code du rapport qu'il y a une partie du code rédigée directement en Typst.
@@ -701,6 +766,7 @@ execute:
 
 ```{{r}}
 #| label: librairies-and-load
+#| echo: false
 
 source("../src/01_initialisation.R")
 source("../src/02_import.R")
@@ -715,18 +781,20 @@ source("../src/03_nettoyage.R")
   team: [Équipe 8],
   authors: ([Jean-Guy Badiane], [Serena Williams], [François Pignon], [Anne Hathaway]),
   tutor: [Philippe Lucas],
-  project: [Projet Statistique de 1ère année - Année 2025-2026],
+  project: [Projet Statistique de 1ère année - Année 2026-2027],
   body
 )
 ```
 
-## Introduction
+## Introduction {.unnumbered}
 
-```{=typst}
-#lorem(100)
-```
+Chaque semaine, des millions de Français tentent leur chance au Loto, malgré une probabilité infime de décrocher le jackpot :
 
-{{< pagebreak >}}
+$$P(\text{jackpot}) = \frac{1}{\binom{49}{5}\times 10} \approx \frac{1}{19\,068\,840}$$
+
+D'un point de vue financier, le jeu présente une espérance de gain négative. Pourquoi joue-t-on alors ? La *Prospect Theory* de Kahneman et Tversky apporte un élément de réponse : les individus ont tendance à **surestimer les événements très peu probables**. La perspective de devenir millionnaire prend ainsi une importance disproportionnée par rapport à la probabilité réelle de gagner.
+
+Au-delà de l'argent, jouer permet aussi de rêver, de se divertir et de partager un moment d'espoir. Mais que nous disent réellement les probabilités et les données sur ce jeu ? C'est ce que nous allons explorer.
 
 ## Partie 1
 ````
@@ -769,7 +837,7 @@ Regardons maintenant le rendu de ce code. Dans le **terminal** de RStudio :
 ::: {.callout-warning title="Erreurs possibles"}
 Il manque des packages (par exemple *rmarkdown*), installez-les avec renv et relancez.
 
-Vous remarquerez dans le code du rapport quarto, des appels aux scripts R créés précédemment. Il faut donc que le code de ces scripts soit opérationnel.
+Vous remarquerez dans le code du rapport Quarto, des appels aux scripts R créés précédemment. Il faut donc que le code de ces scripts soit opérationnel.
 :::
 
 - [ ] Ouvrez le pdf généré dans le dossier *doc* ✨ 🤩 🍾
@@ -818,12 +886,37 @@ Avec [Quarto et RevealJS](../quarto/slideshow.qmd){target="_blank"}, vous pouvez
 - En arrière-plan, gardez votre rapport ouvert si besoin
 :::
 
-## Assistant IA
+## Conclusion {.unnumbered}
 
-🚧 Posit Assistant + API SSPCloud (model gemma4-26b) -> easy
+> *Un diagramme UM de séquence pour résumer ce que vous avez fait.*
+
+```{mermaid}
+sequenceDiagram
+    participant GH as GitHub
+    box SSP Cloud
+    participant R as RStudio
+    participant S3 as Stockage S3
+    end
+    participant renv as renv
+    participant Q as Quarto
+
+    Note over GH: 🪄 Créer le dépôt distant
+    GH->>R: Cloner le dépôt
+    Note over R: ⚙️ Configurer le projet
+    renv-->>R: Gérer les dépendances
+
+    S3-->>R: Importer les données
+    Note over R: 📊 Premières analyses
+    R->>GH: Versionner le code
+
+    R->>Q: Fournir les données et résultats pour livrable
+    Note over Q: 🚀 Typst
+    Q-->>R: Générer le rapport PDF
+```
 
 ## Liens utiles
 
 - <https://mtes-mct.github.io/parcours_r_socle_introduction/>{target="_blank"}
 - <https://mtes-mct.github.io/parcours_r_socle_preparation_des_donnees>{target="_blank"}
 - <https://book.utilitr.org/>{target="_blank"}
+- <https://pythonds.linogaliana.fr/>{target="_blank"}
