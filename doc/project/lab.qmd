@@ -122,7 +122,7 @@ Votre code sera stocké dans un dépôt GitHub :
 - [ ] Créez un nouveau Repository : GitHub ⏩ Repositories ⏩ [New](https://github.com/new){.green-button target="_blank"}
   - Repository name : `projet-stat-1a-groupe<N>`
   - Description : *Projet statistique de première année*
-  - Visibility Level : *Private*
+  - Visibility Level : *Public*
   - ☑ Cochez *Add a README file*
   - Add .gitignore : *R*
   - Choose a license : *MIT Licence* (ou une autre)
@@ -243,7 +243,7 @@ Analyser les résultats du Loto pour tenter de découvrir les combinaisons gagna
 ```
 
 - [ ] Avec Git, envoyez ces modifications vers le remote
-  - 💡 Si besoin, faites un petit détour via la section Git ↬
+  - 💡 Si besoin, faites un petit détour ↬ via la section Git 
 - [ ] Sur GitHub, vérifiez que le README est à jour
 
 
@@ -390,7 +390,7 @@ Lisez bien les possibilités, l'une d'entre elles est très utile. 🎁
 
 ```{mermaid}
 flowchart LR
-    A[(Données Loto)] --> B[Stockage S3]
+    A[(Données)] --> B[S3]
     B --> C[Importation<br/>02_import.R]
     C --> D[Nettoyage<br/>03_nettoyage.R]
     D --> E[(Données propres)]
@@ -766,7 +766,6 @@ execute:
 
 ```{{r}}
 #| label: librairies-and-load
-#| echo: false
 
 source("../src/01_initialisation.R")
 source("../src/02_import.R")
@@ -888,7 +887,7 @@ Avec [Quarto et RevealJS](../quarto/slideshow.qmd){target="_blank"}, vous pouvez
 
 ## Conclusion {.unnumbered}
 
-> *Un diagramme UM de séquence pour résumer ce que vous avez fait.*
+> *Un diagramme UML de séquence pour résumer ce que vous avez fait.*
 
 ```{mermaid}
 sequenceDiagram
