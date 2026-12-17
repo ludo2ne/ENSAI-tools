@@ -915,6 +915,14 @@ sequenceDiagram
     Q-->>R: Générer le rapport PDF
 ```
 
+### Modèle de dépôt {.unnumbered}
+
+Un modèle est disponible pour créer votre dépôt prêt à l'emploi de projet stat 1A :
+
+1. Allez sur la page GitHub du modèle : [ensai-1a-projet-stat-template](https://github.com/ludo2ne/ensai-1a-projet-stat-template){target="_blank"}
+2. Cliquez sur le bouton [Use this template](https://github.com/new?template_name=ensai-1a-projet-stat-template&template_owner=ludo2ne){.green-button target="_blank"} puis créez votre dépôt
+3. Clonez votre nouveau dépôt sur votre machine et suivez les instructions du README
+
 ## Liens utiles
 
 - <https://mtes-mct.github.io/parcours_r_socle_introduction/>{target="_blank"}
